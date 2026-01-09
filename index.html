@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do Pro</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Saltar al contenido</a>
+
+  <main id="app" class="app" aria-labelledby="appTitle">
+    <header class="app__header">
+      <div>
+        <h1 id="appTitle" class="title">To-Do Pro</h1>
+        <p class="subtitle">CRUD, filtros, búsqueda y edición inline con Vanilla JavaScript.</p>
+      </div>
+
+      <div class="stats" aria-live="polite" aria-atomic="true" id="stats">
+        <span class="chip" id="countTotal">0 total</span>
+        <span class="chip" id="countActive">0 activas</span>
+        <span class="chip" id="countDone">0 completadas</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Crear tarea">
+      <form id="createForm" class="form" autocomplete="off">
+        <div class="field">
+          <label for="titleInput">Nueva tarea</label>
+          <input
+            id="titleInput"
+            name="title"
+            type="text"
+            maxlength="120"
+            placeholder="Escribe y pulsa Enter…"
+            required
+          />
+          <div class="help" id="titleHelp">Consejo: Enter crea la tarea. Luego puedes editar con doble clic o tecla E.</div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="priorityInput">Prioridad</label>
+            <select id="priorityInput" name="priority">
+              <option value="alta">Alta</option>
+              <option value="baja" selected>Baja</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="searchInput">Buscar</label>
+            <input id="searchInput" type="search" placeholder="Filtra por texto…" />
+          </div>
+
+          <div class="field">
+            <label for="statusFilter">Estado</label>
+            <select id="statusFilter">
+              <option value="all" selected>Todas</option>
+              <option value="active">Activas</option>
+              <option value="done">Completadas</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="priorityFilter">Filtro prioridad</label>
+            <select id="priorityFilter">
+              <option value="all" selected>Todas</option>
+              <option value="alta">Alta</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--primary" type="submit">Añadir</button>
+          <button class="btn" type="button" id="clearDoneBtn">Borrar completadas</button>
+          <button class="btn btn--danger" type="button" id="resetBtn">Restablecer</button>
+        </div>
+      </form>
+
+      <div class="status" role="status" aria-live="polite" aria-atomic="true" id="statusMsg"></div>
+    </section>
+
+    <section class="list" aria-label="Lista de tareas">
+      <div class="list__header">
+        <h2 class="h2">Tareas</h2>
+        <div class="hint">Teclado: Tab navega, Enter alterna completado, E edita, Supr/Backspace borra.</div>
+      </div>
+
+      <ul id="todoList" class="todo" role="list"></ul>
+
+      <div id="emptyState" class="empty" hidden>
+        <h3 class="h3">No hay tareas que mostrar</h3>
+        <p class="muted">Crea una tarea o ajusta filtros y búsqueda.</p>
+      </div>
+    </section>
+  </main>
+
+<script src="./engine.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
